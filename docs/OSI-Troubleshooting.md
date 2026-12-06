@@ -4,16 +4,18 @@ A structured troubleshooting methodology aligned with the OSI model to isolate f
 
 ## Layer 1 – Physical
 Transmits raw bits over physical medium
-- Check cables, fiber, connectors
+- Check cables, fiber, connectors, Fiber Hops
 - Verify link light
 - Confirm speed/duplex match
 - Use cable tester
+- SFP on both ends
 
 Common issues:
 - Bad cable
 - Mismatched duplex
 - Unplugged interface
 - Damaged fiber
+- Bad SFP
 
 ## Layer 2 – Data Link
 Switching, MAC addressing, VLAN tagging
@@ -27,7 +29,6 @@ Common causes:
 - MAC address table issues
 
 Useful commands:
-
 ```bash
 show vlan brief
 show interfaces trunk
