@@ -10,8 +10,9 @@ environments, and critical infrastructure.
 ## Projects
 
 ### [OT Network Architecture](./OT-Network-Architecture)
+Industrial network reference architectures
 
-Industrial network reference architectures focused on:
+![OT Network Architecture](./purdue-architecture.png)
 
 - Purdue Model segmentation# ot-security-engineering
 - Industrial DMZ design
@@ -21,8 +22,9 @@ Industrial network reference architectures focused on:
 - Industrial network troubleshooting
 
 ### [OT Server Hardening Baseline](./OT-Server-Hardening-Baseline)
-
 Windows Server security baselines designed for OT environments.
+
+![OT Server Hardening](./ot-server-hardening.png)
 
 - Group Policy hardening
 - PowerShell security configurations
@@ -32,8 +34,9 @@ Windows Server security baselines designed for OT environments.
 
 ### [Cisco IOS Secure Baseline Hardening](./Cisco-IOS-Secure-Baseline-Hardening)
 
-Cisco network infrastructure hardening for enterprise and
-industrial environments.
+Cisco network infrastructure hardening for enterprise and industrial environments.
+
+![Cisco IOS Security Hardening](./cisco-ios-hardening.png)
 
 - Management plane security
 - AAA and TACACS+
