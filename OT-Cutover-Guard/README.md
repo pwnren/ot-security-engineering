@@ -2,6 +2,18 @@
 
 Local, read-only comparison and evidence management for industrial network cutovers. A Go loopback web server embeds browser interface and deterministic JavaScript analysis engine. Raw captures are processed entirely in browser memory. No SSH, scanning, telemetry, API keys, accounts, or configuration deployment.
 
+## Screenshots
+
+![OT Cutover Guard screenshot 1](./1.png)
+
+![OT Cutover Guard screenshot 2](./2.png)
+
+![OT Cutover Guard screenshot 3](./3.png)
+
+![OT Cutover Guard screenshot 4](./4.png)
+
+![OT Cutover Guard screenshot 5](./5.png)
+
 ## Quick start
 
 ### Debian / Ubuntu
