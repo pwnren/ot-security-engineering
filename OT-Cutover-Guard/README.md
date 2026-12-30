@@ -1,6 +1,6 @@
 # OT Cutover Guard
 
-Local, read-only comparison and evidence management for industrial network cutovers. A Go loopback web server embeds a dependency-free browser interface and deterministic JavaScript analysis engine. Raw captures are processed entirely in browser memory. No SSH, scanning, telemetry, API keys, accounts, or configuration deployment.
+Local, read-only comparison and evidence management for industrial network cutovers. A Go loopback web server embeds browser interface and deterministic JavaScript analysis engine. Raw captures are processed entirely in browser memory. No SSH, scanning, telemetry, API keys, accounts, or configuration deployment.
 
 ## Quick start
 
@@ -79,13 +79,6 @@ Supported operational table headers:
 
 For operational comparison, supply full, like-for-like outputs from the **same device, same VRF/process scope and same command set**. Empty or missing table headers/rows are surfaced as evidence coverage gaps. A previously seen row that is missing from a recognized after table is an observation, not proof that the network is down. 2-WAY OSPF neighbors can be normal depending on network type and DR/BDR roles.
 
-## Sample scenario
-
-Use **Load example** from the application toolbar or open `examples/demo-workspace.json`.
-
-The two fictional training devices illustrate an approved VLAN addition and unintended OSPF router ID/timer changes. The after snapshot also shows an adjacency state change and missing neighbor row. One device intentionally has no trunk evidence. Expected initial result: **4 high, 4 review, 0 info, 2 coverage**.
-
-Individual example captures are included in `examples/`. All addresses and hostnames are synthetic.
 
 ## Operational limitations
 
@@ -94,7 +87,12 @@ Individual example captures are included in `examples/`. All addresses and hostn
 - An omitted shutdown statement does not prove interface readiness. Trunk list comparison infers IOS-style `all` when the list isn't explicitly configured, only for the range comparison. Peer compatibility, operational STP, forwarding, EtherChannel state, routing reachability, ACL contents, NTP/PTP, application health and safety dependencies are outside this release.
 - Duplicate router-ID candidates based on the same VRF label are **not necessarily conflicts**; validate actual routing-domain overlap.
 - Do not execute configuration changes based solely on findings. Follow approved change control, vendor/application compatibility checks, rollback plans and operations signoff.
-- Capture evidence through approved processes; the program issues no device commands. The examples' commands are manual collection suggestions.
+## Development and tests
+
+```bash
+go test ./...
+go build -trimpath .
+node --test tests/engine.test.js tests/ui-smoke.test.js- Capture evidence through approved processes; the program issues no device commands. The examples' commands are manual collection suggestions.
 - Maximum 25 devices, each capture at most 2 MiB, and combined capture text at most 20 million characters. Large comparisons cap findings at 10,000 with a coverage warning; filter findings for review. Up to 300 matching observations display at a time; the report exports the bounded result set.
 
 ## Privacy and evidence
@@ -103,16 +101,5 @@ The Go server binds exclusively to 127.0.0.1, rejects nonlocal Host headers, ser
 
 The export does not automatically classify or redact manually entered notes, and recognized network identifiers can appear in reports. CSV fields susceptible to formula interpretation are prefixed with a single quote.
 
-## Development and tests
-
-```bash
-go test ./...
-go build -trimpath .
-node --test tests/engine.test.js tests/ui-smoke.test.js
-```
 
 The engine tests cover VLAN set calculations, interface normalization, supported configuration and state comparisons, evidence gaps, duplicate router IDs, privacy of raw capture text, workspace limits, and deterministic demo counts. The dependency-free UI smoke test exercises events and exports in a lightweight DOM harness, not a rendered browser. Go tests cover local static serving and HTTP restrictions. See TESTING.md for the tested and untested release areas.
-
-## License
-
-MIT. See LICENSE.
