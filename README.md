@@ -1,13 +1,9 @@
 # OT Security Engineering
 
-An open-source collection of Operational Technology (OT)
-security engineering resources, industrial network reference
-architectures, and infrastructure hardening baselines.
+An open-source collection of Operational Technology (OT) security engineering resources, industrial network reference architectures, and infrastructure hardening baselines.
 
-Designed for industrial control systems, manufacturing
-environments, and critical infrastructure.
+Designed for industrial control systems, manufacturing environments, and critical infrastructure.
 
-## Projects
 
 ### [OT Network Architecture](./OT-Network-Architecture)
 Industrial network reference architectures
@@ -82,7 +78,7 @@ flowchart TD
 - Availability and safety
 - Secure configuration management
 
-## Intended Audience
+## Audience
 
 - OT cybersecurity engineers
 - Industrial network engineers
