@@ -45,6 +45,16 @@ Cisco network infrastructure hardening for enterprise and industrial environment
 
 An offline-first, read-only tool for reviewing industrial network cutovers and documenting evidence for change control.
 
+![OT Cutover Guard screenshot 1](./OT-Cutover-Guard/1.png)
+
+![OT Cutover Guard screenshot 2](./OT-Cutover-Guard/2.png)
+
+![OT Cutover Guard screenshot 3](./OT-Cutover-Guard/3.png)
+
+![OT Cutover Guard screenshot 4](./OT-Cutover-Guard/4.png)
+
+![OT Cutover Guard screenshot 5](./OT-Cutover-Guard/5.png)
+
 - Compare pre- and post-cutover Cisco IOS / IOS XE configurations and operational snapshots
 - Review VLAN, VRF, OSPF, trunk, interface and routing changes
 - Identify potential issues and evidence coverage gaps
