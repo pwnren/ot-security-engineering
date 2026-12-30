@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OT Cutover Guard</title>
+<link rel="stylesheet" href="style.css">
+<script src="engine.js" defer></script>
+<script src="demo.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M17 3 30 8v9c0 7-6 12-13 14C10 29 4 24 4 17V8L17 3Z" stroke="currentColor" stroke-width="2"/><path d="M10 17h4l2-5 3 10 2-5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><h1>OT Cutover Guard</h1><p>Change validation · Cisco IOS / IOS XE</p></div>
+  </div>
+  <div class="top-actions">
+    <span class="local"><span></span> Local-only</span>
+    <button id="importBtn" class="secondary">Open workspace</button><input id="importFile" type="file" accept=".json,application/json" hidden>
+    <button id="saveBtn" class="secondary">Save workspace</button>
+    <button id="demoBtn" class="secondary">Load example</button>
+  </div>
+</header>
+<nav class="tabs" aria-label="Main navigation">
+  <button type="button" data-tab="workspace" class="tab active" aria-selected="true">Workspace</button>
+  <button type="button" data-tab="results" class="tab" aria-selected="false">Findings <span id="tabCount" class="tab-count" hidden>0</span></button>
+  <button type="button" data-tab="checklist" class="tab" aria-selected="false">Cutover checklist</button>
+  <button type="button" data-tab="report" class="tab" aria-selected="false">Evidence report</button>
+</nav>
+<main>
+  <div id="notification" class="notice" role="status" hidden></div>
+  <section data-panel="workspace" id="workspace">
+    <div class="pagehead">
+      <div><h2>Cutover workspace</h2><p>Compare full running configurations and captured operational state.</p></div>
+      <button id="analyzeBtn" class="primary">Analyze snapshots <span aria-hidden="true">→</span></button>
+    </div>
+    <section class="surface metadata">
+      <div class="field"><label for="project">Project / site</label><input id="project" maxlength="200" placeholder="e.g. Mill distribution refresh"></div>
+      <div class="field"><label for="ticket">Change ticket</label><input id="ticket" maxlength="120" placeholder="CHG-000123"></div>
+      <div class="field"><label for="engineer">Engineer</label><input id="engineer" maxlength="120" placeholder="Name or team"></div>
+      <div class="field"><label for="window">Maintenance window</label><input id="window" maxlength="150" placeholder="Date, time and timezone"></div>
+      <div class="field expected"><label for="expected">Planned changes / validation criteria</label><textarea id="expected" rows="2" maxlength="4000" placeholder="Document the approved changes, critical paths and success criteria. Findings require manual review."></textarea></div>
+    </section>
+    <div class="work-grid">
+      <aside class="surface sidebar">
+        <div class="sidebar-title"><h3>Devices</h3><span id="deviceCount" class="muted"></span></div>
+        <div id="deviceList" class="device-list"></div>
+        <button id="addDeviceBtn" class="secondary block">＋ Add device</button>
+        <div class="side-divider"></div>
+        <h4>Capture guidance</h4>
+        <div class="guide"><b>Configuration</b><code>show running-config</code></div>
+        <div class="guide"><b>Operational state</b><code>show ip interface brief</code><code>show interfaces trunk</code><code>show ip ospf neighbor</code></div>
+        <p class="small">Use approved, saved CLI output. Capture equivalent device and VRF scope before and after.</p>
+        <button id="clearBtn" class="link-danger">Clear workspace</button>
+      </aside>
+      <section class="surface editor">
+        <div class="editor-head">
+          <div class="field device-name"><label for="deviceName">Device label</label><input id="deviceName" maxlength="150" placeholder="Device name"></div>
+          <button id="removeDeviceBtn" class="danger-outline">Remove device</button>
+        </div>
+        <div class="snapshot-grid">
+          <section class="snapshot before">
+            <div class="snapshot-title"><div class="phase">BEFORE</div><span class="muted">Baseline</span></div>
+            <div class="capture-label"><label for="beforeConfig">Running configuration</label><button class="tiny" data-file="beforeConfig">Load .txt</button></div>
+            <textarea id="beforeConfig" class="code-input" spellcheck="false" placeholder="hostname DIST-01&#10;!&#10;interface GigabitEthernet1/0/1&#10; ..."></textarea><div id="beforeConfigSize" class="file-size"></div>
+            <div class="capture-label"><label for="beforeState">Operational output (optional)</label><button class="tiny" data-file="beforeState">Load .txt</button></div>
+            <textarea id="beforeState" class="code-input state-input" spellcheck="false" placeholder="Paste supported show commands and results here…"></textarea><div id="beforeStateSize" class="file-size"></div>
+          </section>
+          <section class="snapshot after">
+            <div class="snapshot-title"><div class="phase">AFTER</div><span class="muted">Candidate / post-cutover</span></div>
+            <div class="capture-label"><label for="afterConfig">Running configuration</label><button class="tiny" data-file="afterConfig">Load .txt</button></div>
+            <textarea id="afterConfig" class="code-input" spellcheck="false" placeholder="Paste the complete after configuration…"></textarea><div id="afterConfigSize" class="file-size"></div>
+            <div class="capture-label"><label for="afterState">Operational output (optional)</label><button class="tiny" data-file="afterState">Load .txt</button></div>
+            <textarea id="afterState" class="code-input state-input" spellcheck="false" placeholder="Paste the equivalent after show outputs…"></textarea><div id="afterStateSize" class="file-size"></div>
+          </section>
+        </div>
+        <input id="captureFile" type="file" accept=".txt,.cfg,.conf,.log,text/plain" hidden>
+        <div class="editor-footer"><span>Each capture ≤ 2 MiB · 25 devices max · No automatic SSH or configuration changes.</span></div>
+      </section>
+    </div>
+  </section>
+  <section data-panel="results" id="results" hidden>
+    <div class="pagehead"><div><h2>Comparison findings</h2><p>Review changes against your approved scope and operational evidence.</p></div><button id="toWorkspace" class="secondary">Edit captures</button></div>
+    <div id="resultsEmpty" class="surface empty"><h3>No comparison yet</h3><p>Analyze a workspace to populate this view.</p><button class="primary" data-goto="workspace">Open workspace</button></div>
+    <div id="resultsContent" hidden>
+      <div id="summaryMetrics" class="metrics"></div>
+      <div id="reviewCallout" class="review-callout"></div>
+      <div class="surface evidence-block">
+        <div class="section-head"><h3>Evidence coverage</h3><span class="muted">Recognized rows, not proof of completeness</span></div>
+        <div class="table-wrap"><table class="evidence-table"><thead><tr><th>Device</th><th>Config interfaces</th><th>IP interface brief</th><th>Trunks</th><th>OSPF neighbors</th></tr></thead><tbody id="coverageRows"></tbody></table></div>
+      </div>
+      <div class="surface topology-block">
+        <div class="section-head"><h3>Observed OSPF adjacency paths</h3><span class="muted">Logical observations; not physical connectivity</span></div>
+        <div id="topologyRows" class="topology-rows"></div>
+      </div>
+      <div class="surface findings-block">
+        <div class="section-head"><h3>Findings <span id="visibleCount" class="muted"></span></h3><div class="filter-row"><input id="search" placeholder="Search findings" aria-label="Search findings"><select id="sevFilter" aria-label="Filter severity"><option value="all">All severities</option><option value="high">High</option><option value="review">Review</option><option value="info">Info</option><option value="coverage">Coverage</option></select><select id="deviceFilter" aria-label="Filter device"><option value="all">All devices</option></select><select id="dispositionFilter" aria-label="Filter disposition"><option value="all">All dispositions</option><option value="unreviewed">Unreviewed</option><option value="expected">Expected</option><option value="mitigate">Needs mitigation</option><option value="accepted">Accepted risk</option></select></div></div>
+        <div id="findingList" class="findings-list"></div>
+      </div>
+    </div>
+  </section>
+  <section data-panel="checklist" id="checklist" hidden>
+    <div class="pagehead"><div><h2>Cutover checklist</h2><p>Record actual manual validation. Checking an item does not validate a device.</p></div><div id="checkProgress" class="progress-label"></div></div>
+    <div class="surface checklist-surface"><div class="progress-bar"><div id="progressFill"></div></div><div id="checkItems"></div></div>
+    <div class="surface notes"><label for="operatorNotes">Operations notes and decision</label><textarea id="operatorNotes" rows="5" maxlength="8000" placeholder="Document evidence reviewed, unresolved items, application health, approved disposition, and rollback decision."></textarea></div>
+  </section>
+  <section data-panel="report" id="report" hidden>
+    <div class="pagehead nonprint"><div><h2>Evidence report</h2><p>Export review evidence without including raw configuration captures.</p></div><div class="report-actions"><button id="exportJson" class="secondary">Export JSON</button><button id="exportCsv" class="secondary">Findings CSV</button><button id="printReport" class="primary">Print / Save PDF</button></div></div>
+    <div id="reportEmpty" class="surface empty"><h3>No report yet</h3><p>Analyze snapshots first.</p><button class="primary" data-goto="workspace">Open workspace</button></div>
+    <article id="reportDoc" class="surface report-document" hidden></article>
+  </section>
+</main>
+<footer class="app-footer"><span>OT Cutover Guard v0.1.0</span><span>Read-only evidence comparison · Not a production authorization tool</span></footer>
+</body>
+</html>

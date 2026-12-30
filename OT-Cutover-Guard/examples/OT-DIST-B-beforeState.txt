@@ -1,0 +1,6 @@
+OT-DIST-B#show ip interface brief
+Interface              IP-Address     OK? Method Status                Protocol
+Te1/1/1                198.51.100.1   YES manual up                    up
+OT-DIST-B#show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+203.0.113.11    1     FULL/DR         00:00:08    198.51.100.0    Te1/1/1

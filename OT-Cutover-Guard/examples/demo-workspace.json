@@ -1,0 +1,32 @@
+{
+  "schema": "ot-cutover-guard/workspace/v1",
+  "workspace": {
+    "metadata": {
+      "project": "Training mill – distribution refresh",
+      "ticket": "CHG-DEMO-001",
+      "engineer": "Lab engineer",
+      "window": "Lab only – no production equipment",
+      "expected": "Allow VLAN 3210 on the approved distribution trunk. Preserve VRF membership, existing OSPF adjacencies, uplinks and existing VLANs. This synthetic example intentionally contains unexpected changes."
+    },
+    "devices": [
+      {
+        "id": "demo-dist-a",
+        "name": "OT-DIST-A",
+        "beforeConfig": "hostname OT-DIST-A\n!\nvrf definition vrf-proc\n!\nvlan 3207\n name ENV-SYSTEMS\n!\nvlan 3210\n name TRAINING\n!\ninterface GigabitEthernet1/0/1\n description Process access uplink\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 3207,3210\n channel-group 10 mode active\n!\ninterface Port-channel10\n description Access distribution trunk\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 3207\n!\ninterface Vlan3207\n vrf forwarding vrf-proc\n ip address 192.0.2.1 255.255.255.0\n ip ospf 100 area 0\n ip ospf hello-interval 3\n ip ospf dead-interval 9\n!\ninterface TenGigabitEthernet1/1/1\n no switchport\n vrf forwarding vrf-proc\n ip address 198.51.100.0 255.255.255.254\n ip ospf 100 area 0\n ip ospf hello-interval 3\n ip ospf dead-interval 9\n!\nrouter ospf 100 vrf vrf-proc\n router-id 203.0.113.11\n passive-interface default\n no passive-interface TenGigabitEthernet1/1/1\n!\nip route vrf vrf-proc 203.0.113.0 255.255.255.0 198.51.100.1\nend",
+        "afterConfig": "hostname OT-DIST-A\n!\nvrf definition vrf-proc\n!\nvlan 3207\n name ENV-SYSTEMS\n!\nvlan 3210\n name TRAINING\n!\ninterface GigabitEthernet1/0/1\n description Process access uplink\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 3207,3210\n channel-group 10 mode active\n!\ninterface Port-channel10\n description Access distribution trunk\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 3207,3210\n!\ninterface Vlan3207\n vrf forwarding vrf-proc\n ip address 192.0.2.1 255.255.255.0\n ip ospf 100 area 0\n ip ospf hello-interval 3\n ip ospf dead-interval 9\n!\ninterface TenGigabitEthernet1/1/1\n no switchport\n vrf forwarding vrf-proc\n ip address 198.51.100.0 255.255.255.254\n ip ospf 100 area 0\n ip ospf hello-interval 10\n ip ospf dead-interval 40\n!\nrouter ospf 100 vrf vrf-proc\n router-id 203.0.113.12\n passive-interface default\n no passive-interface TenGigabitEthernet1/1/1\n!\nip route vrf vrf-proc 203.0.113.0 255.255.255.0 198.51.100.1\nend",
+        "beforeState": "OT-DIST-A#show ip interface brief\nInterface              IP-Address     OK? Method Status                Protocol\nGigabitEthernet1/0/1   unassigned     YES unset  up                    up\nPort-channel10         unassigned     YES unset  up                    up\nVlan3207               192.0.2.1      YES manual up                    up\nTenGigabitEthernet1/1/1 198.51.100.0   YES manual up                    up\nOT-DIST-A#show interfaces trunk\nPort        Mode        Encapsulation Status        Native vlan\nPo10        on          802.1q        trunking      999\nPort        Vlans allowed on trunk\nPo10        3207\nOT-DIST-A#show ip ospf neighbor\nNeighbor ID     Pri   State           Dead Time   Address         Interface\n203.0.113.12    1     FULL/DR         00:00:08    198.51.100.1    TenGigabitEthernet1/1/1",
+        "afterState": "OT-DIST-A#show ip interface brief\nInterface              IP-Address     OK? Method Status                Protocol\nGigabitEthernet1/0/1   unassigned     YES unset  up                    up\nPort-channel10         unassigned     YES unset  up                    up\nVlan3207               192.0.2.1      YES manual up                    up\nTenGigabitEthernet1/1/1 198.51.100.0   YES manual up                    up\nOT-DIST-A#show interfaces trunk\nPort        Mode        Encapsulation Status        Native vlan\nPo10        on          802.1q        trunking      999\nPort        Vlans allowed on trunk\nPo10        3207,3210\nOT-DIST-A#show ip ospf neighbor\nNeighbor ID     Pri   State           Dead Time   Address         Interface\n203.0.113.12    1     INIT/DROTHER    00:00:39    198.51.100.1    TenGigabitEthernet1/1/1"
+      },
+      {
+        "id": "demo-dist-b",
+        "name": "OT-DIST-B",
+        "beforeConfig": "hostname OT-DIST-B\n!\nvrf definition vrf-proc\n!\ninterface TenGigabitEthernet1/1/1\n no switchport\n vrf forwarding vrf-proc\n ip address 198.51.100.1 255.255.255.254\n ip ospf 100 area 0\n ip ospf hello-interval 3\n ip ospf dead-interval 9\n!\nrouter ospf 100 vrf vrf-proc\n router-id 203.0.113.12\nend",
+        "afterConfig": "hostname OT-DIST-B\n!\nvrf definition vrf-proc\n!\ninterface TenGigabitEthernet1/1/1\n no switchport\n vrf forwarding vrf-proc\n ip address 198.51.100.1 255.255.255.254\n ip ospf 100 area 0\n ip ospf hello-interval 3\n ip ospf dead-interval 9\n!\nrouter ospf 100 vrf vrf-proc\n router-id 203.0.113.12\nend",
+        "beforeState": "OT-DIST-B#show ip interface brief\nInterface              IP-Address     OK? Method Status                Protocol\nTe1/1/1                198.51.100.1   YES manual up                    up\nOT-DIST-B#show ip ospf neighbor\nNeighbor ID     Pri   State           Dead Time   Address         Interface\n203.0.113.11    1     FULL/DR         00:00:08    198.51.100.0    Te1/1/1",
+        "afterState": "OT-DIST-B#show ip interface brief\nInterface              IP-Address     OK? Method Status                Protocol\nTe1/1/1                198.51.100.1   YES manual up                    up\nOT-DIST-B#show ip ospf neighbor\nNeighbor ID     Pri   State           Dead Time   Address         Interface"
+      }
+    ]
+  },
+  "checkValues": {},
+  "operatorNotes": ""
+}

@@ -41,6 +41,17 @@ Cisco network infrastructure hardening for enterprise and industrial environment
 - VRF segmentation
 - Dedicated OT configuration baselines
 
+### [OT Cutover Guard](./OT-Cutover-Guard)
+
+An offline-first, read-only tool for reviewing industrial network cutovers and documenting evidence for change control.
+
+- Compare pre- and post-cutover Cisco IOS / IOS XE configurations and operational snapshots
+- Review VLAN, VRF, OSPF, trunk, interface and routing changes
+- Identify potential issues and evidence coverage gaps
+- Document cutover checklists, rollback considerations and human go/hold/rollback decisions
+- Export JSON and CSV evidence or print reports to PDF
+- Runs locally on Windows and Linux without device access or remote services
+
 ## Purdue Model Overview
 
 ```mermaid

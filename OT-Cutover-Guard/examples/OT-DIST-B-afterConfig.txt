@@ -1,0 +1,15 @@
+hostname OT-DIST-B
+!
+vrf definition vrf-proc
+!
+interface TenGigabitEthernet1/1/1
+ no switchport
+ vrf forwarding vrf-proc
+ ip address 198.51.100.1 255.255.255.254
+ ip ospf 100 area 0
+ ip ospf hello-interval 3
+ ip ospf dead-interval 9
+!
+router ospf 100 vrf vrf-proc
+ router-id 203.0.113.12
+end

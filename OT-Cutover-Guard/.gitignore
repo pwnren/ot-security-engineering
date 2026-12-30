@@ -1,0 +1,6 @@
+bin/
+*.exe
+*-workspace.json
+*-evidence.json
+*-findings.csv
+!examples/demo-workspace.json

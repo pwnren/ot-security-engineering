@@ -1,0 +1,45 @@
+hostname OT-DIST-A
+!
+vrf definition vrf-proc
+!
+vlan 3207
+ name ENV-SYSTEMS
+!
+vlan 3210
+ name TRAINING
+!
+interface GigabitEthernet1/0/1
+ description Process access uplink
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 3207,3210
+ channel-group 10 mode active
+!
+interface Port-channel10
+ description Access distribution trunk
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 3207,3210
+!
+interface Vlan3207
+ vrf forwarding vrf-proc
+ ip address 192.0.2.1 255.255.255.0
+ ip ospf 100 area 0
+ ip ospf hello-interval 3
+ ip ospf dead-interval 9
+!
+interface TenGigabitEthernet1/1/1
+ no switchport
+ vrf forwarding vrf-proc
+ ip address 198.51.100.0 255.255.255.254
+ ip ospf 100 area 0
+ ip ospf hello-interval 10
+ ip ospf dead-interval 40
+!
+router ospf 100 vrf vrf-proc
+ router-id 203.0.113.12
+ passive-interface default
+ no passive-interface TenGigabitEthernet1/1/1
+!
+ip route vrf vrf-proc 203.0.113.0 255.255.255.0 198.51.100.1
+end
