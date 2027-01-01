@@ -113,7 +113,3 @@ These resources are reference configurations and engineering
 guidance. Validate compatibility, operational requirements,
 and rollback procedures before implementing changes in
 production industrial environments.
-
-## License
-
-MIT License. See individual project license files.
